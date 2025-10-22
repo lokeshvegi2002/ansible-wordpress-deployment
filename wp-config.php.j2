@@ -1,0 +1,20 @@
+<?php
+define( 'DB_NAME', '{{ mysql_database }}' );
+define( 'DB_USER', '{{ mysql_user }}' );
+define( 'DB_PASSWORD', '{{ mysql_password }}' );
+define( 'DB_HOST', '127.0.0.1' );
+define( 'DB_CHARSET', 'utf8' );
+define( 'DB_COLLATE', '' );
+
+// Authentication Unique Keys and Salts.
+// (This would normally be filled with unique keys)
+
+$table_prefix = 'wp_';
+
+define( 'WP_DEBUG', false );
+
+if ( ! defined( 'ABSPATH' ) ) {
+        define( 'ABSPATH', __DIR__ . '/' );
+}
+
+require_once ABSPATH . 'wp-settings.php';

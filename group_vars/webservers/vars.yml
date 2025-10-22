@@ -1,0 +1,19 @@
+php_webserver_daemon: "nginx"
+nginx_remove_default_vhost: true # <-- Add this line
+nginx_vhosts:
+  - listen: "80 default_server"
+    server_name: "_"
+    root: "/var/www/html"
+    index: "index.php index.html index.htm"
+    state: "present"
+    filename: "wordpress.conf"
+    extra_parameters: |
+      location / {
+        try_files $uri $uri/ /index.php?$args;
+      }
+      location ~ \.php$ {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+      }
+php_packages:
+  - php-mysql      
